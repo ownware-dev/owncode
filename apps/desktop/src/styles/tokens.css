@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #0f1115;
+  --bg-sidebar: #14171d;
+  --bg-surface: #1a1e26;
+  --bg-surface-hover: #222833;
+  --border-subtle: #252b36;
+  --text-primary: #eceff4;
+  --text-muted: #9aa3b2;
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #ffffff;
+  --bg-sidebar: #f6f7f9;
+  --bg-surface: #f0f2f5;
+  --bg-surface-hover: #e6e9ef;
+  --border-subtle: #e2e5ec;
+  --text-primary: #14171d;
+  --text-muted: #5c6473;
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+}
+
+[data-os="windows"] {
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+[data-os="macos"] {
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+[data-os="linux"] {
+  --font-ui: "Inter", "Adwaita Sans", "Cantarell", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Adwaita Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}

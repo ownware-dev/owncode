@@ -1,0 +1,35 @@
+name: Provider / Voice API Request
+description: Request a new LLM provider, ACP/CLI agent, or cloud/local STT backend.
+title: "provider: "
+labels: ["type/feat", "area/providers", "status/triage"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Integration type
+      options:
+        - Direct LLM API
+        - Official CLI / ACP Agent
+        - Cloud Speech-to-Text (STT) API
+        - Local Speech-to-Text (STT) Model
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Provider / tool name
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Official API / protocol documentation URL
+    validations:
+      required: true
+  - type: checkboxes
+    id: tos
+    attributes:
+      label: Compliance check
+      options:
+        - label: This integration uses an official documented API or CLI protocol (not consumer OAuth scraping/proxying).
+          required: true

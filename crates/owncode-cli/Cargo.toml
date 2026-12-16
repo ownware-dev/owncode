@@ -1,0 +1,22 @@
+[package]
+name = "owncode-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "owncode"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+clap = { workspace = true }
+owncode-core = { workspace = true }
+owncode-protocol = { workspace = true }
+owncode-providers = { workspace = true }
+owncode-voice = { workspace = true }

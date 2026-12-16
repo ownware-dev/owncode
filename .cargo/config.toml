@@ -1,0 +1,6 @@
+# Portable repository Cargo defaults.
+# Machine-specific tuning (such as rustc-wrapper = "sccache" and jobs)
+# belongs in your global ~/.cargo/config.toml.
+
+[alias]
+xcheck = "check --workspace --exclude owncode-desktop"

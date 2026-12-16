@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "OwnCode",
+    "tagline": "Seu código, seus modelos e a sua máquina.",
+    "status": "Fundação (v0.1.0-alpha)",
+    "subtitle": "Windows, Linux e macOS como cidadãos de primeira classe iguais."
+  },
+  "nav": {
+    "newSession": "Nova sessão",
+    "projects": "Projetos",
+    "automations": "Automações",
+    "settings": "Configurações"
+  },
+  "controls": {
+    "toggleTheme": "Alternar tema",
+    "toggleLanguage": "Idioma",
+    "openProject": "Abrir pasta (chega no M1)"
+  }
+}

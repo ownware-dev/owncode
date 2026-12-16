@@ -1,0 +1,13 @@
+{
+  "name": "owncode-workspace",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @ownware/desktop dev",
+    "build:web": "pnpm --filter @ownware/desktop build",
+    "typecheck": "pnpm --filter @ownware/desktop typecheck",
+    "lint": "pnpm --filter @ownware/desktop exec biome check ../..",
+    "lint:fix": "pnpm --filter @ownware/desktop exec biome check --write ../..",
+    "test:web": "pnpm --filter @ownware/desktop test"
+  }
+}

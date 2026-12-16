@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "OwnCode",
+    "tagline": "Own your code, your models, and your machine.",
+    "status": "Foundation (v0.1.0-alpha)",
+    "subtitle": "Windows, Linux, and macOS as equal first-class citizens."
+  },
+  "nav": {
+    "newSession": "New session",
+    "projects": "Projects",
+    "automations": "Automations",
+    "settings": "Settings"
+  },
+  "controls": {
+    "toggleTheme": "Toggle theme",
+    "toggleLanguage": "Language",
+    "openProject": "Open folder (coming in M1)"
+  }
+}
