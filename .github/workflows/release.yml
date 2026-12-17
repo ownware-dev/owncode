@@ -1,0 +1,150 @@
+name: Release (Windows x64)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Release channel for manual dry-run artifacts"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - alpha
+          - beta
+          - rc
+          - stable
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build Windows x64 Release
+    runs-on: windows-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      CARGO_TERM_COLOR: always
+      MXC_TELEMETRY_COMPONENT_PATH: ""
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify clean tree and single-source version alignment
+        shell: pwsh
+        run: |
+          $dirty = git status --porcelain
+          if ($dirty) { throw "Refusing release from dirty working tree: $dirty" }
+
+          $cargoToml = Get-Content -Raw Cargo.toml
+          if ($cargoToml -notmatch '(?ms)\[workspace\.package\][^\[]*?version\s*=\s*"([^"]+)"') {
+            throw "Failed to parse [workspace.package].version from Cargo.toml"
+          }
+          $cargoVer = $Matches[1]
+          $pkgVer = (Get-Content -Raw apps/desktop/package.json | ConvertFrom-Json).version
+          $tauriVer = (Get-Content -Raw apps/desktop/src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          if ($cargoVer -ne $pkgVer -or $cargoVer -ne $tauriVer) {
+            throw "Version mismatch: Cargo=$cargoVer package.json=$pkgVer tauri.conf.json=$tauriVer"
+          }
+
+          if ("${{ github.event_name }}" -eq "push") {
+            $tag = "${{ github.ref_name }}"
+            if ($tag -ne "v$cargoVer") {
+              throw "Git tag $tag does not match workspace version v$cargoVer"
+            }
+            $changelog = Get-Content -Raw CHANGELOG.md
+            if ($changelog -notmatch "(?m)^##\s+\[$([regex]::Escape($cargoVer))\]") {
+              throw "CHANGELOG.md is missing section ## [$cargoVer]"
+            }
+          }
+          Write-Host "Verified single-source version: $cargoVer"
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: stable
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Build frontend production assets
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build:web
+
+      - name: Build release binaries and desktop installer
+        shell: pwsh
+        run: |
+          cargo build --locked --release -p owncode-cli -p owncode-daemon
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          if (Test-Path "crates/owncode-mxc/Cargo.toml") {
+            Push-Location crates/owncode-mxc
+            cargo build --locked --release
+            $rc = $LASTEXITCODE
+            Pop-Location
+            if ($rc -ne 0) { exit $rc }
+          }
+
+          pnpm --filter @ownware/desktop exec tauri build --bundles nsis
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Collect release artifacts and SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-release | Out-Null
+          Copy-Item target/release/owncode.exe dist-release/
+          Copy-Item target/release/owncode-daemon.exe dist-release/
+          if (Test-Path "crates/owncode-mxc/target/release/owncode-mxc-helper.exe") {
+            Copy-Item crates/owncode-mxc/target/release/owncode-mxc-helper.exe dist-release/
+          }
+          Get-ChildItem -Path target/release/bundle/nsis -Filter "*.exe" -ErrorAction SilentlyContinue | ForEach-Object {
+            Copy-Item $_.FullName dist-release/
+          }
+          Get-ChildItem -Path dist-release -File | Sort-Object Name | ForEach-Object {
+            $hash = (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant()
+            "$hash  $($_.Name)"
+          } | Set-Content -Encoding ascii dist-release/SHA256SUMS.txt
+          Get-Content dist-release/SHA256SUMS.txt
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-path: "dist-release/*"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@ea165f8d65b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: owncode-windows-x64-${{ github.ref_name }}
+          path: dist-release/*
+          if-no-files-found: error
+
+      - name: Create Draft Release on tag push
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $files = Get-ChildItem -Path dist-release -File | ForEach-Object { $_.FullName }
+          $flags = @("--draft", "--generate-notes", "--title", "OwnCode $tag")
+          if ($tag -match "-") {
+            $flags += "--prerelease"
+          }
+          gh release create $tag @files @flags
