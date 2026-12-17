@@ -613,26 +613,18 @@ fn dispatch_execution(
 
     #[cfg(not(windows))]
     {
-        let _ = mxc_helper_path;
+        let _ = (backend, mxc_helper_path);
         record.appcontainer_profile = None;
         let cleanup =
             cleanup_staging_and_close_or_quarantine(staging, ledger, &mut record, Some(task_lock));
-        ExecutionReceipt {
-            task_id: grant.task_id,
-            grant_version: grant.grant_version,
-            backend: IsolationBackend::Unsupported,
-            termination: TerminationStatus::SetupFailed(IsolationDenial::new(
-                DenialCode::NoQualifiedBackend,
-                "isolated execution backend is not yet qualified on this OS",
-            )),
-            stdout: Vec::new(),
-            stderr: Vec::new(),
-            stdout_truncated: false,
-            stderr_truncated: false,
+        setup_failed_receipt(
+            grant,
+            IsolationBackend::Unsupported,
+            DenialCode::NoQualifiedBackend,
+            "isolated execution backend is not yet qualified on this OS",
             cleanup,
-            duration_ms: u64::try_from(started_at.elapsed().as_millis()).unwrap_or(u64::MAX),
-            warnings: Vec::new(),
-        }
+            started_at,
+        )
     }
 }
 
