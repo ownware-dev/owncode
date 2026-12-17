@@ -1,0 +1,2 @@
+[env]
+MXC_TELEMETRY_COMPONENT_PATH = { value = "", force = true }

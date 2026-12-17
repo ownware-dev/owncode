@@ -7,16 +7,18 @@ members = [
     "crates/owncode-storage",
     "crates/owncode-git",
     "crates/owncode-voice",
+    "crates/owncode-launcher",
     "crates/owncode-runtime",
     "crates/owncode-daemon",
     "crates/owncode-cli",
     "apps/desktop/src-tauri",
 ]
+exclude = ["crates/owncode-mxc"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.92"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/ownware-dev/owncode"
 publish = false
@@ -45,6 +47,7 @@ owncode-core = { path = "crates/owncode-core" }
 owncode-protocol = { path = "crates/owncode-protocol" }
 owncode-providers = { path = "crates/owncode-providers" }
 owncode-voice = { path = "crates/owncode-voice" }
+owncode-launcher = { path = "crates/owncode-launcher" }
 owncode-runtime = { path = "crates/owncode-runtime" }
 
 # Core runtime & serialization
@@ -58,6 +61,8 @@ tracing-subscriber = { version = "0.3.24", features = ["env-filter", "fmt"] }
 clap = { version = "4.6.10", features = ["derive"] }
 ts-rs = { version = "12.0.1", features = ["serde-compat"] }
 uuid = { version = "1.29.3", features = ["v4", "serde"] }
+sha2 = "0.11.3"
+tempfile = "3.27.0"
 
 # Tauri v2 (desktop shell)
 tauri = { version = "2.13.1", default-features = false, features = ["wry"] }
@@ -68,6 +73,9 @@ tauri-plugin-opener = "2.7.3"
 [profile.dev]
 # Cuts PDB disk footprint, RAM usage, and MSVC link time dramatically.
 debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = 0
 
 [profile.release]
 lto = "thin"
