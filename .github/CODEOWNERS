@@ -1,1 +1,32 @@
-* @arthurffht
+# Code owners for sensitive paths only (see "Sensitive paths" in docs/agent-playbook.md).
+# Paths not listed here have no required owner.
+
+/crates/owncode-launcher/ @arthurffht
+/crates/owncode-storage/ @arthurffht
+/crates/owncode-ipc/src/windows/ @arthurffht
+/crates/owncode-ipc/src/transport.rs @arthurffht
+/crates/owncode-protocol/ @arthurffht
+/crates/owncode-providers/ @arthurffht
+/crates/owncode-mxc/ @arthurffht
+/crates/owncode-core/src/isolation.rs @arthurffht
+/apps/desktop/src-tauri/capabilities/ @arthurffht
+/apps/desktop/src-tauri/tauri.conf.json @arthurffht
+/.github/ @arthurffht
+/.githooks/ @arthurffht
+/.claude/ @arthurffht
+/scripts/check_commit_msg.py @arthurffht
+/scripts/agent_guard.py @arthurffht
+/scripts/tests/ @arthurffht
+/deny.toml @arthurffht
+/rust-toolchain.toml @arthurffht
+/justfile @arthurffht
+/docs/adr/ @arthurffht
+/docs/agent-playbook.md @arthurffht
+/docs/engineering-standards.md @arthurffht
+/ROADMAP.md @arthurffht
+/AGENTS.md @arthurffht
+/GOVERNANCE.md @arthurffht
+/CONTRIBUTING.md @arthurffht
+/Cargo.toml @arthurffht
+/apps/desktop/package.json @arthurffht
+/package.json @arthurffht

@@ -83,8 +83,25 @@ pnpm build:web
 You are directly accountable for every line you submit, regardless of which editor or coding assistant you used:
 
 * **Full comprehension required:** Do not submit changes you cannot explain line-by-line during review.
-* **No autonomous agent PRs:** Pull requests generated and submitted autonomously without thorough human review, local verification, and manual scoping will be closed without review.
+* **Human PRs stay human-scoped:** If you open a pull request as a human contributor, you have reviewed, scoped, and locally verified it yourself, whatever tools helped you write it. Autonomous PRs go through the autonomous lane below instead.
 * **Direct human communication:** Write your own PR summaries and respond to review comments directly rather than pasting unedited LLM output.
+
+---
+
+## Autonomous Lane
+
+Pull requests from an autonomous coding agent are accepted only from the designated agent identity and only when every condition below holds:
+
+* The PR links exactly one issue with `Closes #N`, and that issue carries the `auto-merge` label.
+* The PR follows [`docs/agent-playbook.md`](docs/agent-playbook.md): scope, size budget, local verification, Conventional Commit title, and no AI attribution.
+* All required status checks pass, including Agent Guard once it is a required check.
+* The AI review described in the playbook (section 7) reports no blocking findings.
+
+PRs that touch a sensitive path listed in the playbook, or that link an issue labeled `sensitive`, additionally require the **AI deep review** (playbook section 7). Under the full-autonomy decision recorded in [`ROADMAP.md`](ROADMAP.md), that review replaces human approval for Phases 0-2; the "Autonomy limits" in `ROADMAP.md` still require a maintainer decision.
+
+Agent PRs that do not meet these conditions are closed. The human contributor rules above keep applying to humans.
+
+**DCO:** DCO sign-off is not enforced by CI. Policy for agent commits: TODO(maintainer).
 
 ---
 

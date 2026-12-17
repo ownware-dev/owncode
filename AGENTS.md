@@ -35,6 +35,7 @@ Engineering guide and single source of truth for contributors and automated tool
 * `just web-check` — Biome lint/format check, `tsc --noEmit`, and Vite production build.
 * `just security` — `cargo deny check` and `cargo audit`.
 * `just verify` — Full local verification suite.
+* Planning: see `ROADMAP.md` and `docs/agent-playbook.md`.
 
 ## Non-Negotiable Rules
 1. **100% English in the repo:** All code, identifiers, comments, commits (Conventional Commits), PRs, issues, ADRs, and docs must be in crisp technical English. Zero AI attribution trailers or generation credits in commits or PRs.
