@@ -11,13 +11,13 @@
 
 Most modern AI coding apps are built **macOS-first** on Electron: heavy on RAM, clunky on Windows, missing or broken on Linux, and forced into mismatched macOS visual styles. OwnCode is built for **everyone, on every machine** — including modest 16 GB RAM PCs.
 
-> **Early Development Notice:** OwnCode is currently at the `M0` foundation milestone. The workspace, protocol, CLI skeleton, and desktop shell compile and pass CI; end-to-end provider adapters, voice, and GitHub workflows are tracked in the [roadmap](#roadmap).
+> **Early development.** The M0 shell includes a disposable offline example. Providers, project access, durable drafts and updates are planned. See the [Master Plan](docs/owncode-master-plan.md) and [Design System](docs/design-system.md) for current architecture and release gates.
 
 ---
 
 ## Why OwnCode?
 
-1. **Windows, Linux, and macOS as equal first-class citizens:** Native window chrome and visual conventions per OS (Fluent 2 / Snap Layouts on Windows 10/11, Adwaita CSD or native SSD on Linux, Overlay traffic lights on macOS) — never forcing macOS Liquid Glass onto Windows or Linux.
+1. **OS-native experience, starting Windows-first in v0.1:** Windows x64 (Windows 10/11) is our first officially certified target in `v0.1` ([ADR-0004](docs/adr/0004-os-native-ui-parity.md)), while Linux and macOS stay cleanly engineered cross-platform so they can be promoted to equal certified status once verified on physical hardware — never forcing macOS Liquid Glass onto Windows or Linux. See the [Design System](docs/design-system.md).
 2. **Ultra-lightweight on real hardware:** Native Rust daemon + Tauri v2 (~60–90 MB idle RAM target, 4x–6x lower than Electron). Local speech-to-text runs in an optional sidecar that unloads from RAM when idle; the embedded terminal loads strictly on demand.
 3. **Zero hidden system prompts:** Transparent by default. Official CLI agents run as clean, unmodified thin clients; direct API sessions let you inspect and toggle every system block sent to the model.
 4. **Dual-engine architecture (API + Official CLIs via ACP):** Native **Anthropic**, **Google Gemini**, and **OpenAI-compatible** (OpenAI, xAI/Grok, OpenRouter, DeepSeek, Groq, Ollama, custom) adapters with prompt caching and an in-process Rust tool engine — alongside official CLIs (**ACP** for Gemini CLI / Antigravity `agy acp`, plus Claude Code and Codex CLI).
@@ -76,23 +76,35 @@ cargo run -p owncode-cli -- doctor
 just verify
 ```
 
+### Try a sample
+
+Run `pnpm dev:web`, open the local URL printed by Vite and choose **Try a sample**.
+For a desktop window, run `cargo run -p owncode-desktop` in a second terminal while Vite is running.
+Review the recorded response, collapse the diff, use or remove the suggestion, edit the draft and reset it.
+The example never contacts a model or opens a repository. Closing it discards the draft.
+
+Experimental renderer trials and verification datasets live in the separate `ownware-dev/owncode-labs` repository so their tooling and native dependencies stay outside normal product builds. See the [Master Plan](docs/owncode-master-plan.md#next-study) for the proposed offline draft and recovery workflow.
+
 ---
 
 ## Roadmap
 
-* **`v0.1.0`** — Core daemon (IPC), SQLite WAL + OS keyring, Anthropic/Gemini/OpenAI-compatible APIs (with minimal agent loop), ACP + Claude Code/Codex CLI thin clients, Git worktrees & checkpoints, CLI, and initial Tauri v2 desktop shell (OS-native chrome, diffs, themes, i18n `en` + `pt-BR`, mid-thread model handoff).
-* **`v0.2.0`** — Universal voice input (batch Push-to-Talk/Toggle, cloud presets, custom HTTP/JSONPath, fallback chain, Send as Audio, opt-in local STT sidecar with auto-unload and AVX2 detection).
-* **`v0.3.0`** — GitHub integration (Issues, Commit/Push/PR, CI checks, inline diff comments), Draft Release Manager, and Ed25519-signed auto-updates (`stable` / `beta`).
-* **`v0.4.0`** — Scheduled automations (with quadruple safety guards), hooks/test gating, MCP & Skills panel, `@model` routing & subagents, and on-demand embedded terminal.
-* **`v1.0.0`** — Frozen IPC/CLI/config compatibility, budget tracking, full benchmark regression suite, and security audit.
+* **`v0.1.0`** — Windows x64 first: core daemon (authenticated IPC), SQLite WAL + OS keyring, initial Codex CLI + OpenAI direct API path with offline sample, private draft review/undo and safe apply-with-backup or export, CLI, and Tauri v2 desktop shell (WCAG contrast, `en` + `pt-BR`, single-instance, `Monolith Editorial` experimental tokens).
+* **`v0.2.0`** — Additional direct APIs (Anthropic, Gemini, OpenAI-compatible), ACP (`gemini --acp`, `agy acp`), Claude Code, Ollama, portable task handoffs, and opt-in update checks.
+* **`v0.3.0`** — Git worktrees, invisible checkpoints (`refs/owncode/checkpoints/*`), GitHub integration (Issues, Commit/Push/PR, CI checks, inline diff comments), and Draft Release Manager.
+* **`v0.4.0`** — Universal voice input (Push-to-Talk/Toggle, cloud presets, custom HTTP/JSONPath, opt-in local STT sidecar with AVX2 detection) and lazy-loaded embedded terminal.
+* **`v0.5.0–v0.8.0`** — Multi-provider comparison & cost tracking, supervised automations (quadruple safety guards), declarative workflows/MCP, and large-repo scaling.
+* **`v1.0.0`** — Frozen IPC/CLI/config compatibility, multi-OS certification (Windows, Linux, macOS), full security audit, and benchmark regression suite.
 
 ---
 
-## Contributing & Security
+## Contributing, Governance & Security
 
-* Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+* Read [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md) before opening a pull request (commits require a DCO `Signed-off-by` trailer).
+* For questions, bug reports, or support channels, see [SUPPORT.md](SUPPORT.md).
+* Release versioning, isolated channels, and changelog history are defined in [docs/versioning-and-releases.md](docs/versioning-and-releases.md) and [CHANGELOG.md](CHANGELOG.md).
 * All code, commits, issues, and documentation are written in **technical English** (the desktop UI supports i18n starting with `en` and `pt-BR`).
-* Please report security issues responsibly as described in [SECURITY.md](SECURITY.md).
+* Please report security issues privately as described in [SECURITY.md](SECURITY.md).
 * Participation is governed by our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
@@ -102,4 +114,4 @@ Dual-licensed under either of:
 * **MIT License** ([LICENSE-MIT](LICENSE-MIT))
 * **Apache License, Version 2.0** ([LICENSE-APACHE](LICENSE-APACHE))
 
-at your option.
+at your option (see [NOTICE](NOTICE)).

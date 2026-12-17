@@ -1,10 +1,19 @@
+# Normalize line endings across Windows, Linux, and macOS.
 * text=auto eol=lf
+.githooks/* text eol=lf
+
+# Windows batch and PowerShell scripts
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Binary assets
 *.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
 *.ico binary
 *.icns binary
-*.jpg binary
-*.webp binary
 *.woff2 binary
+*.ttf binary
+*.otf binary

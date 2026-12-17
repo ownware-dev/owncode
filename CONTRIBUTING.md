@@ -1,21 +1,26 @@
 # Contributing to OwnCode
 
-Thank you for considering contributing to **OwnCode**! We welcome code, bug reports, benchmarks, documentation, themes, translations, and ideas.
+Thank you for contributing to OwnCode. This document covers contribution workflow, legal requirements, engineering invariants, and verification standards.
 
-## Ground Rules
+---
 
-* **Language:** Keep all code, comments, commit messages, pull requests, issues, and documentation in clear, concise **English**. (UI translations live under `apps/desktop/src/locales/`.)
-* **Ideas & questions first:** Open a **GitHub Discussion** for broad ideas or questions. Use **Issues** for reproducible bugs, concrete feature requests, or provider requests.
-* **Non-goals:** Before proposing large features, check whether they stay aligned with OwnCode's core mission (a lightweight, OS-native control plane — not a full IDE/LSP, hosted SaaS, or token reseller).
-* **OS parity:** UI changes must respect Windows, Linux, and macOS equally. Do not introduce macOS-only styling or assumptions that degrade Windows or Linux.
-* **Respect third-party ToS:** Pull requests that scrape, extract, proxy, or spoof internal consumer OAuth tokens from third-party CLIs will be rejected.
+## Before You Start
+
+* **Project Scope:** OwnCode is a lightweight, OS-native desktop and CLI control plane for AI coding agents. It is **not** a full IDE/LSP, hosted SaaS, or token proxy/reseller. Proposals conflicting with these explicit non-goals will be closed.
+* **Discussion First:** Open a [GitHub Discussion](https://github.com/ownware-dev/owncode/discussions) before investing significant effort in large features or new architectural subsystems. Use [structured Issues](.github/ISSUE_TEMPLATE/config.yml) for reproducible bugs, focused enhancements, and provider integrations.
+* **English Only:** Keep all source code, identifiers, comments, commits, pull requests, issues, ADRs, and documentation in concise technical English. User-facing UI copy belongs strictly in `apps/desktop/src/locales/`.
+* **Platform Policy:** `v0.1` certifies **Windows x64** first ([ADR-0004](docs/adr/0004-os-native-ui-parity.md)). Keep `owncode-core`, `owncode-protocol`, `owncode-storage`, and UI OS hooks cleanly cross-platform so Linux and macOS remain ready for hardware verification. Never force macOS translucency conventions onto Windows or Linux.
+* **Provider ToS Boundary:** Never scrape, extract, proxy, or spoof internal consumer OAuth credentials from third-party CLIs, and never inject hidden system prompts into official CLI adapters ([ADR-0002](docs/adr/0002-acp-and-provider-tos-boundary.md)).
+
+---
 
 ## Development Workflow
 
-We use **trunk-based development** against `main` with **squash merges**.
+OwnCode uses trunk-based development against `main` with squash merges:
 
-1. Fork the repository and create a short-lived branch from `main` (e.g., `feat/acp-handshake`, `fix/windows-crlf`, `perf/stream-batching`, `docs/setup`).
-2. Follow **Conventional Commits** for your commit messages and PR title:
+1. Fork the repository and branch from `main` using descriptive names (`feat/ipc-handshake`, `fix/win32-crlf`, `perf/stream-batching`, `docs/threat-model`).
+2. Keep pull requests focused and small. Significant architectural changes or new major dependencies require an Architecture Decision Record under [`docs/adr/`](docs/adr/).
+3. Format commit messages and PR titles using [Conventional Commits](https://www.conventionalcommits.org/):
    * `feat(scope): ...`
    * `fix(scope): ...`
    * `perf(scope): ...`
@@ -23,48 +28,66 @@ We use **trunk-based development** against `main` with **squash merges**.
    * `docs(scope): ...`
    * `test(scope): ...`
    * `chore(scope): ...`
-3. Keep PRs focused and small. Significant architectural changes require an ADR under `docs/adr/`.
+4. **Sign every commit (DCO 1.1):** Include a `Signed-off-by` trailer via `git commit -s`, certifying under [`GOVERNANCE.md`](GOVERNANCE.md) that you have the right to submit the contribution under the project's `MIT OR Apache-2.0` dual license.
+5. **Update docs and changelog:** Public behavior changes require an entry under `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md).
+
+---
 
 ## Engineering Standards
 
-### Rust
-* `unsafe_code` is denied globally (only permitted in isolated OS FFI modules with a safety comment explaining the invariant).
-* `clippy::unwrap_used` and `clippy::expect_used` are denied in library crates (allowed in tests).
-* `owncode-core` must remain pure: no network calls, no subprocesses, no SQLite, no filesystem I/O.
-* Use `thiserror` in libraries and `anyhow` only in binaries (`owncode-cli`, `owncode-daemon`).
-* If you modify `owncode-protocol`, regenerate TypeScript bindings with `just types`.
+### Rust Backend & CLI
+* Workspace lints deny `unsafe_code`, `clippy::unwrap_used`, and `clippy::expect_used` in library crates. Unsafe code is permitted strictly inside isolated OS FFI modules with an explicit `// SAFETY:` comment explaining the invariant.
+* Keep `owncode-core` pure: zero network, filesystem, SQLite, or subprocess I/O.
+* Use `thiserror` for structured errors in library crates and `anyhow` only in binaries (`owncode-cli`, `owncode-daemon`).
+* Avoid heavy C/C++ build dependencies in the main build (use `rustls` rather than OpenSSL, invoke the system `git` binary rather than `libgit2`, and isolate local STT inference in an optional sidecar).
+* Guard any SIMD-specific code paths with runtime checks (`is_x86_feature_detected!("avx2")`) so builds remain compatible with non-AVX2 CPUs.
+* Windows child processes must avoid flashing console windows (`CREATE_NO_WINDOW`) and bind to Job Objects (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`); Unix child processes must run in dedicated process groups.
+* File editing logic must preserve existing `CRLF`/`LF` line endings and UTF-8 BOM, and reject binary files or files exceeding configured byte bounds.
+* When modifying `owncode-protocol`, bump `PROTOCOL_VERSION` on breaking changes and regenerate TypeScript bindings via `just types` (never hand-edit `apps/desktop/src/lib/generated/`).
 
-### Frontend (React / TypeScript / Tailwind)
-* Strict TypeScript (`strict`, `noUncheckedIndexedAccess`).
-* Formatted and linted with **Biome** (no ESLint/Prettier).
-* Never hardcode user-facing strings; add canonical keys to `apps/desktop/src/locales/en.json` and update `pt-BR.json`.
-* Use semantic CSS tokens from `apps/desktop/src/styles/tokens.css` so all themes and OS surfaces stay consistent.
+### Desktop Frontend (React / TypeScript / Tailwind)
+* Use React 19, strict TypeScript (`strict`, `noUncheckedIndexedAccess`), Tailwind CSS v4, and **Biome** (do not introduce ESLint or Prettier).
+* Use semantic CSS variables from `apps/desktop/src/styles/tokens.css` rather than hardcoded hex colors inside feature components, respecting `[data-os="windows"|"macos"|"linux"]`.
+* Never hardcode user-facing copy; add keys to `apps/desktop/src/locales/en.json` and update `pt-BR.json` in lockstep (excluding version strings, which come from workspace/build metadata).
+* Follow [`docs/design-system.md`](docs/design-system.md): enforce WCAG 2.2 AA contrast, `prefers-reduced-motion`, Label-in-Name, and `requestAnimationFrame` delta batching with lazy-loaded optional views (`xterm.js`, full diff viewers).
 
-### Verification Before Opening a PR
+---
+
+## Local Verification
+
+Run the full verification pipeline before opening a pull request:
 
 ```bash
 just verify
 ```
 
-Or individually:
+Or run each gate individually:
+
 ```bash
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace --exclude owncode-desktop
+cargo test -p owncode-desktop --lib
+cargo test -p owncode-protocol export_bindings
 cargo deny check
 pnpm lint
 pnpm typecheck
+pnpm test:web
 pnpm build:web
 ```
 
-## AI-Assisted Contributions
+---
 
-AI coding tools are welcome — OwnCode is literally built for them! However, **you are responsible for every line you submit**. Please disclose AI assistance honestly in the PR template and confirm you have reviewed and tested the changes yourself.
+## Contributor Accountability
 
-## Recognition
+You are directly accountable for every line you submit, regardless of which editor or coding assistant you used:
 
-Every merged contributor is credited automatically in the release notes and changelog. We also value and credit non-code contributions (bug reports, benchmarks, docs, design, and translations).
+* **Full comprehension required:** Do not submit changes you cannot explain line-by-line during review.
+* **No autonomous agent PRs:** Pull requests generated and submitted autonomously without thorough human review, local verification, and manual scoping will be closed without review.
+* **Direct human communication:** Write your own PR summaries and respond to review comments directly rather than pasting unedited LLM output.
+
+---
 
 ## Licensing
 
-By contributing to OwnCode, you agree that your contributions will be dual-licensed under **MIT OR Apache-2.0**, matching the rest of the repository.
+By submitting a contribution to OwnCode, you certify compliance with the [Developer Certificate of Origin 1.1](https://developercertificate.org/) (`Signed-off-by`) and agree that your contribution is licensed under the project's dual license: **MIT OR Apache-2.0** (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`).
