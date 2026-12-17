@@ -2,18 +2,40 @@
   "app": {
     "name": "OwnCode",
     "tagline": "Own your code, your models, and your machine.",
-    "status": "Foundation (v0.1.0-alpha)",
-    "subtitle": "Windows, Linux, and macOS as equal first-class citizens."
+    "status": "Preview",
+    "subtitle": "Windows-first desktop control plane, engineered for future Linux and macOS parity."
   },
   "nav": {
     "newSession": "New session",
     "projects": "Projects",
     "automations": "Automations",
-    "settings": "Settings"
+    "settings": "Settings",
+    "planned": "Planned"
+  },
+  "sample": {
+    "open": "Try a sample",
+    "title": "Fix a boundary condition",
+    "offline": "Recorded example · Offline",
+    "privacy": "This disposable draft stays in memory. Closing the example discards your changes. No model runs or files change.",
+    "request": "Allow the last seat to be booked.",
+    "explanation": "When one seat remains, the current check rejects the booking. Accept any positive count.",
+    "show": "Show changes",
+    "hide": "Hide changes",
+    "draft": "Local draft",
+    "apply": "Use suggestion",
+    "remove": "Remove suggestion",
+    "reset": "Reset example",
+    "close": "Close example",
+    "original": "Original code",
+    "applied": "Suggestion in draft",
+    "edited": "Edited draft. Reset to review the suggestion again."
   },
   "controls": {
     "toggleTheme": "Toggle theme",
+    "themeDark": "Switch to light theme",
+    "themeLight": "Switch to dark theme",
     "toggleLanguage": "Language",
+    "toggleSidebar": "Toggle sidebar",
     "openProject": "Open folder (coming in M1)"
   }
 }
