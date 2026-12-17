@@ -5,7 +5,7 @@
 
 ## Context
 
-[ADR-0001](0001-rust-daemon-and-tauri-v2.md) leaves [D7](../owncode-master-plan.md#d7) open. The [Windows experiments](../d7-windows.md) compare the same synthetic thread in the current shell and a pinned version of Rune. Windows selected a software DX12 adapter for Rune on the Intel HD Graphics 4000 machine. This makes graphics compatibility and CPU cost as important as process memory.
+[ADR-0001](0001-rust-daemon-and-tauri-v2.md) leaves [D7](../owncode-master-plan.md#d7) open. The [Windows experiments](https://github.com/ownware-dev/owncode-labs/blob/main/docs/d7-windows.md) compare the same synthetic thread in the current shell and a pinned version of Rune. Windows selected a software DX12 adapter for Rune on the Intel HD Graphics 4000 machine. This makes graphics compatibility and CPU cost as important as process memory.
 
 ## Decision
 
@@ -15,9 +15,9 @@ Keep review state, permissions, cancellation, spending and persistence behind ty
 
 ## Consequences
 
-The [foreground results](../d7-foreground.md) supersede the inactive measurements for desktop timing. [ADR-0007](0007-owning-the-rune-trial.md) proposes how to maintain local scheduling and input fixes without committing the product to a renderer.
+The [foreground results](https://github.com/ownware-dev/owncode-labs/blob/main/docs/d7-foreground.md) supersede the inactive measurements for desktop timing. [ADR-0007](0007-owning-the-rune-trial.md) proposes how to maintain local scheduling and input fixes without committing the product to a renderer.
 
-* Trial the [direct CPU path](../d7-rune-performance.md) on software adapters. It reduced the wheel test's median p95 from 40.53 ms to 14.74 ms on the host. Keep the diagnostic override local to the example. A production policy requires supported adapter selection, correct rendering of complex scenes, a tested handover and measured foreground presentation.
+* Trial the [direct CPU path](https://github.com/ownware-dev/owncode-labs/blob/main/docs/d7-rune-performance.md) on software adapters. It reduced the wheel test's median p95 from 40.53 ms to 14.74 ms on the host. Keep the diagnostic override local to the example. A production policy requires supported adapter selection, correct rendering of complex scenes, a tested handover and measured foreground presentation.
 * M0 sample work can proceed. Freeze renderer-specific feature expansion while the decision is open. Share fixtures and expected outcomes across clients.
 * A second prototype costs maintenance. Pin the Rune revision and all matching platform patches together. Audit the separate lockfile, including licenses, and rerun the checks on each update.
 * Carry forward the existing minimum window size, locale and theme persistence, native decorations, CSP or equivalent capability boundary, packaging, signed-update policy and accessibility criteria. A different UI must not reroute credentials or execute project commands.

@@ -5,7 +5,7 @@
 
 ## Context
 
-OwnCode has one product workspace, a separately resolved Windows helper and an experimental renderer. Cargo's root checks cover only part of this tree. The [working-tree review](../evidence/engineering/README.md) found a clean Windows test failure, helper wire types alongside domain policy and a 282-line root component. A file can be short and still give the wrong layer authority. The first recoverable draft needs one implementation of its rules across two clients.
+OwnCode has one product workspace, a separately resolved Windows helper and an experimental renderer. Cargo's root checks cover only part of this tree. The [working-tree review](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/engineering/README.md) found a clean Windows test failure, helper wire types alongside domain policy and a 282-line root component. A file can be short and still give the wrong layer authority. The first recoverable draft needs one implementation of its rules across two clients.
 
 ## Decision
 

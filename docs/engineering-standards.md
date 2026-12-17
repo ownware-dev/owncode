@@ -1,6 +1,6 @@
 # OwnCode engineering standard
 
-**Proposed for review · 17 December 2026 · [ADR-0012](adr/0012-code-organization-and-review.md) · [Measured baseline](evidence/engineering/README.md)**
+**Proposed for review · 17 December 2026 · [ADR-0012](adr/0012-code-organization-and-review.md) · [Measured baseline](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/engineering/README.md)**
 
 This is a design for the next implementation changes. Existing checks and proposed checks are listed separately. It does not approve a renderer migration, a new dependency, an executable connector or a public release.
 
@@ -12,7 +12,7 @@ For any operation, identify the caller, the decision, the only side effect, its 
 
 ## 2. Dependency direction
 
-The diagram shows the proposed call path. Arrows describe use at runtime. The table below defines source imports. Today the CLI can construct a launcher, the runtime returns protocol health and the demo uses a WebView. [The inventory](evidence/engineering/README.md) records those differences.
+The diagram shows the proposed call path. Arrows describe use at runtime. The table below defines source imports. Today the CLI can construct a launcher, the runtime returns protocol health and the demo uses a WebView. [The inventory](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/engineering/README.md) records those differences.
 
 ```mermaid
 flowchart TD
@@ -68,7 +68,7 @@ One feature exposes a small entry point. Keep internal modules private, use expl
 
 ## 3. Size and complexity budgets
 
-These are OwnCode policy proposals derived from the [68-file baseline](evidence/engineering/source-inventory.csv). There is no universal safe file length. Start with these values, record review time and exceptions, then reassess after 20 merged changes. Length prompts a design question. Correctness, clarity and a coherent lifetime take precedence.
+These are OwnCode policy proposals derived from the [68-file baseline](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/engineering/source-inventory.csv). There is no universal safe file length. Start with these values, record review time and exceptions, then reassess after 20 merged changes. Length prompts a design question. Correctness, clarity and a coherent lifetime take precedence.
 
 | Measured item | Review above | Block above |
 | --- | ---: | ---: |
@@ -88,7 +88,7 @@ These are OwnCode policy proposals derived from the [68-file baseline](evidence/
 - Parse a function from its declaration through its last line inclusive. Count nested functions independently even though the parent spans them. For Python use the syntax tree. For Rust, TS, TSX, JS and C++ use pinned grammars. Track parse errors explicitly. Macro expansions, callbacks hidden inside macro token trees and shell control flow require human review. Measure scripts and task recipes by file and inspect every nontrivial recipe.
 - Count nested branches, loops and matches inside a function. Sibling arms, guard returns and sequential checks do not add depth. Treat `else if` as a sibling. Exclude the method receiver from the positional count. A named parameter object must describe one concept. Do not hide dependencies in a global context. JSX depth and SQL complexity need semantic review.
 - Count PR churn from the merge base using rename detection. Include tests. Report documentation, generated artifacts, lockfile changes, binary assets, immutable migration history and imported datasets separately. Require provenance, size, compatibility or regeneration checks for each exclusion. New migrations still require a focused review. A generated marker alone grants no exclusion.
-- The [long-unit list](evidence/engineering/long-units.csv) measures source spans only. It does not claim a cognitive complexity score, depth, branch coverage or maintainability rating. Clippy's line count and these spans differ. Do not compare a Clippy complexity score with a Biome score.
+- The [long-unit list](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/engineering/long-units.csv) measures source spans only. It does not claim a cognitive complexity score, depth, branch coverage or maintainability rating. Clippy's line count and these spans differ. Do not compare a Clippy complexity score with a Biome score.
 - Trigger a review when a threshold is exceeded. Record the reason to keep a cohesive state transition, split independent decisions, or move effects out of pure logic. Never compress whitespace, strip explanations, chain opaque calls or split into `part1` and `part2` to pass a threshold.
 
 **Existing debt and exceptions.** Report for five PRs with no size-only failures. Then block new violations of the hard ceilings and any increase to existing above-limit files or functions. Compare by path and qualified symbol against the merge base, including renames. Review unmatched or anonymous units manually. Existing violations may shrink in steps. A safety fix can proceed with a recorded exception covering symbol, owner, rationale, maximum, tests, reviewer, issue and expiry within 30 days. The next PR touching an expired exception must resolve or renew it. A waiver cannot authorize missing security evidence, broken builds or a policy bypass.
@@ -141,7 +141,7 @@ Pin Actions to full commit SHAs with minimal permissions. No secrets for untrust
 | Order and owner | Change to plan as a separate PR | Acceptance |
 | --- | --- | --- |
 | 1 · Release and Quality, M01–M02 | Implement the [CI and compiler contract](ci-and-toolchains.md) in stages. Include required sources, exclude caches and separate helper preparation from the portable build. | A fresh clone passes on the proposed floor and stable. Both clients build. Empty, skipped or missing mandatory evidence blocks qualification. |
-| 2 · Runtime and Platform, M04 | Add regression tests for the [review findings](evidence/engineering/README.md#what-still-blocks-confidence) and [launcher security evidence](evidence/launcher-security/README.md). Implement the staged [launcher hardening plan](launcher-security-hardening.md) ([ADR-0014](adr/0014-launcher-security-and-verification-hardening.md)) covering ownership/ACLs (`M04a`), lock-guarded cleanup (`M04b`), passive diagnostics & scrubbed env (`M04c`), typed stream capture (`M04d`), and positive-controlled clipboard verification (`M04e`). | For every fault (`L1`–`L7`), reproduce an explicit negative outcome and a positive control. Block executable integrations while unresolved. |
+| 2 · Runtime and Platform, M04 | Add regression tests for the [review findings](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/engineering/README.md#what-still-blocks-confidence) and [launcher security evidence](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/launcher-security/README.md). Implement the staged [launcher hardening plan](launcher-security-hardening.md) ([ADR-0014](adr/0014-launcher-security-and-verification-hardening.md)) covering ownership/ACLs (`M04a`), lock-guarded cleanup (`M04b`), passive diagnostics & scrubbed env (`M04c`), typed stream capture (`M04d`), and positive-controlled clipboard verification (`M04e`). | For every fault (`L1`–`L7`), reproduce an explicit negative outcome and a positive control. Block executable integrations while unresolved. |
 | 3 · Platform, M04–M05 | Split `gate_i2.rs` into a harness, fixtures and scenarios by property. Share expectations across backends with named differences. Split `i2_probe.rs` by operation. | Preserve the twelve existing scenarios and add the missing controls. Each failure reports backend, property, setup status and failed invariant without user data. |
 | 4 · Core and Runtime | Split `isolation.rs` into grant, validation, outcome, tests and internal helper contract. Split `launcher.rs` into selection and orchestration. Separate input materialization, identity checks and cleanup in `staging.rs`. | Cross-build fixtures for request and response versions. Same decisions on the same input. No public helper fields exported to the UI. |
 | 5 · Platform | Move profile and attribute lifetimes out of `appcontainer.rs`. Separate command preparation, suspended launch, verification and supervision. Split `mxc_bridge.rs` and MXC `lib.rs` by probe, mapping, transport and execution. | One explicit owner per live resource. Inject a fault after each acquisition. The next run cannot inherit any previous input, handle or identity. |
@@ -153,7 +153,7 @@ Use focused Conventional Commits in English. Each PR should own one behavior or 
 
 ## 6. Verification contract
 
-**Current tools.** The [working-tree review](evidence/engineering/README.md) and [compiler trials](evidence/ci/README.md) distinguish product, helper, web and lab checks. The current `just verify` cannot establish all four. [ADR-0013](adr/0013-ci-and-toolchain-contract.md) specifies the proposed minimum, hosted jobs and safe migration of required checks.
+**Current tools.** The [working-tree review](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/engineering/README.md) and [compiler trials](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/ci/README.md) distinguish product, helper, web and lab checks. The current `just verify` cannot establish all four. [ADR-0013](adr/0013-ci-and-toolchain-contract.md) specifies the proposed minimum, hosted jobs and safe migration of required checks.
 
 | Job | Required evidence |
 | --- | --- |
