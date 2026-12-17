@@ -192,7 +192,7 @@ impl IsolatedLauncher {
         self.execute_inner(grant, started_at, None)
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, windows))]
     fn execute_with_post_staging_hook<'a, F>(
         &self,
         grant: &LaunchGrant,
