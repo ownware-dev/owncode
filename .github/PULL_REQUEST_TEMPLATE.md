@@ -1,7 +1,7 @@
+Closes #
+
 ## Summary
 <!-- Briefly describe what this PR changes and why. -->
-
-Fixes #
 
 ## Type of Change
 - [ ] `feat` — New feature
@@ -25,5 +25,8 @@ Fixes #
 <!-- Required for UI changes, WCAG checks, or startup/RAM/latency claims. -->
 
 ## Contributor Checklist
-- [ ] All commits include a valid DCO sign-off (`git commit -s` / `Signed-off-by`) under `GOVERNANCE.md`.
-- [ ] I personally reviewed, understand, and locally verified every changed line in this PR.
+- [ ] DCO sign-off (`git commit -s` / `Signed-off-by`) per `GOVERNANCE.md`. DCO sign-off is not enforced by CI. Policy for agent commits: TODO(maintainer).
+
+Check exactly one of:
+- [ ] **Human PR:** I reviewed, understand, and locally verified every changed line in this PR.
+- [ ] **Agent PR:** follows `docs/agent-playbook.md`; lane: auto-merge | sensitive

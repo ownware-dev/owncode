@@ -42,21 +42,25 @@ By adding `Signed-off-by`, the contributor certifies under [DCO 1.1](https://dev
 
 ## 4. Required GitHub Repository Settings and Rulesets
 
-Configure the following rules in GitHub repository settings so repository hygiene and supply-chain protections are enforced mechanically:
+The rules below describe the repository as configured (read from the GitHub rulesets API on 2026-12-17). Items marked **planned** are not configured yet; the owner tracks them in [`ROADMAP.md`](ROADMAP.md).
 
-### 4.1 `main` Branch Ruleset (Active)
-* **Restrict creations / deletions / force pushes:** Block deletion and non-fast-forward updates (`force-push` disabled for everyone).
-* **Require a pull request before merging:** Enabled. Require at least 1 approving review once more than one maintainer is active; dismiss stale approvals on new commits; require approval from designated owners in [`.github/CODEOWNERS`](.github/CODEOWNERS).
-* **Merge queue / strategy:** Allow **Squash merges only** (preserving clean Conventional Commit subjects on `main` and retaining `Signed-off-by` trailers). Require linear history.
+### 4.1 `main` Branch Ruleset "Protect main" (Active)
+* **Target:** `refs/heads/main`. Bypass: the repository admin role (always).
+* **Deletions and force pushes:** Blocked (deletion and non-fast-forward rules).
+* **Require a pull request before merging:** Enabled with **0 required approving reviews**. Stale approvals are dismissed on new pushes; last-push approval is not required.
+* **Merge strategy:** **Squash merges only**. Linear history required.
 * **Require conversation resolution before merging:** Enabled.
-* **Require signed commits:** Recommended for maintainers and release commits.
-* **Require status checks to pass before merging:** Require branches to be up to date before merging, requiring:
+* **Require signed commits:** Enabled.
+* **Require status checks to pass before merging:** Enabled, without requiring branches to be up to date (`strict` is off). Required checks:
+  * `PR Policy`
   * `Rust (ubuntu-latest)`
   * `Rust (windows-latest)`
   * `License & Advisory Audit`
   * `Frontend`
+* **Code-owner review for sensitive paths:** **Planned** (owner checklist in `ROADMAP.md`). [`.github/CODEOWNERS`](.github/CODEOWNERS) already lists only the sensitive paths from [`docs/agent-playbook.md`](docs/agent-playbook.md), but the ruleset does not require code-owner review. Under the full-autonomy decision for Phases 0-2, sensitive changes are gated by the AI deep review in the playbook.
 
 ### 4.2 Immutable Release Tag Ruleset (`v*`)
+**Planned** (owner checklist in `ROADMAP.md`); no tag ruleset exists yet. Intended configuration:
 * **Target pattern:** `refs/tags/v*`
 * **Restrict updates and deletions:** Enabled (published tags are strictly immutable).
 * **Restrict creations:** Restricted to maintainers and protected release workflows.
