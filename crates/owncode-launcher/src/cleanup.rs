@@ -1031,8 +1031,10 @@ mod tests {
         fs::write(ledger_dir.join("truncated2.json"), b"").unwrap();
         fs::write(ledger_dir.join("leftover3.json.tmp"), b"{}").unwrap();
         fs::write(ledger_dir.join("unexpected.txt"), b"junk").unwrap();
-        let orphan_dir = ledger.state_root().join("tasks").join("orphan_dir");
-        fs::create_dir_all(&orphan_dir).unwrap();
+        let tasks_dir = ledger.state_root().join("tasks");
+        ensure_private_subdir(&tasks_dir).unwrap();
+        let orphan_dir = tasks_dir.join("orphan_dir");
+        fs::create_dir(&orphan_dir).unwrap();
         fs::write(orphan_dir.join("residue.txt"), b"residue").unwrap();
 
         let before = ledger.inspect_backlog().unwrap();
