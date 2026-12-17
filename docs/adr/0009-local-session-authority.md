@@ -7,7 +7,7 @@
 
 A desktop can lose its connection just as a save commits. A CLI can stop the same run while the desktop is away. Both need to recover the same draft, tell the user which changes survived and avoid a second action. The current [daemon](../../crates/owncode-daemon/src/main.rs) and [protocol](../../crates/owncode-protocol/src/lib.rs) only provide a starting point. [ADR-0008](0008-session-history-after-restore.md) covers history replacement. It leaves the transaction, delivery and recovery boundaries open.
 
-In the [Windows rehearsal](../evidence/session/README.md), reading a projection and its cursor separately lost an intervening update in all 50 forced schedules. A consistent read fixed all 50. A separate experiment produced the same pending row both before and after an external effect. Transactional local recovery cannot determine whether that effect happened.
+In the [Windows rehearsal](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/session/README.md), reading a projection and its cursor separately lost an intervening update in all 50 forced schedules. A consistent read fixed all 50. A separate experiment produced the same pending row both before and after an external effect. Transactional local recovery cannot determine whether that effect happened.
 
 ## Decision
 

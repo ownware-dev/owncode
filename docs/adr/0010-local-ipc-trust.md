@@ -7,7 +7,7 @@
 
 [ADR-0009](0009-local-session-authority.md) makes the daemon the owner of local sessions. An independently launched desktop and CLI both need to find that owner without copying credentials through a renderer or requiring a person to paste a secret. An approved tool may run under the same OS account. Knowing the account, client name or process ID cannot establish which actions the user intended.
 
-In the [Windows experiments](../evidence/ipc-security/README.md), limiting access to a logon and closing inherited handles still allowed an ordinary child to open and decrypt the test record. A restricted token denied direct access in the tested cases. A second problem appeared when narrowing the pipe ACL. The original plan required another listener on the same name, which the stricter ACL prevented. Finally, revocation between a permission check and a queued write allowed a stale claim.
+In the [Windows experiments](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/ipc-security/README.md), limiting access to a logon and closing inherited handles still allowed an ordinary child to open and decrypt the test record. A restricted token denied direct access in the tested cases. A second problem appeared when narrowing the pipe ACL. The original plan required another listener on the same name, which the stricter ACL prevented. Finally, revocation between a permission check and a queued write allowed a stale claim.
 
 ## Decision
 

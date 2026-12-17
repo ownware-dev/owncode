@@ -5,7 +5,7 @@
 
 ## Context
 
-The root and the independently resolved Windows helper advertise Rust 1.88. The current root lockfile rejects 1.91.1 for the desktop. The helper alone rejects 1.88. The separate Rune comparison rejects 1.95.0. The repository selects stable and currently has no exact minimum-version job. The [local and hosted investigation](../evidence/ci/README.md) covers different revisions and must be read accordingly.
+The root and the independently resolved Windows helper advertise Rust 1.88. The current root lockfile rejects 1.91.1 for the desktop. The helper alone rejects 1.88. The separate Rune comparison rejects 1.95.0. The repository selects stable and currently has no exact minimum-version job. The [local and hosted investigation](https://github.com/ownware-dev/owncode-labs/blob/main/docs/evidence/ci/README.md) covers different revisions and must be read accordingly.
 
 The hosted baseline lost the macOS job before a runner was assigned. The branch rules require this job. The local workflow can hide an early Cargo failure on Windows and does not supply the release helper needed for four I2 cases. A valid YAML file and a successful final command cannot establish complete execution.
 
