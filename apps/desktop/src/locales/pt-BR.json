@@ -2,18 +2,40 @@
   "app": {
     "name": "OwnCode",
     "tagline": "Seu código, seus modelos e a sua máquina.",
-    "status": "Fundação (v0.1.0-alpha)",
-    "subtitle": "Windows, Linux e macOS como cidadãos de primeira classe iguais."
+    "status": "Prévia",
+    "subtitle": "Plano de controle desktop focado primeiro no Windows, projetado para futura paridade com Linux e macOS."
   },
   "nav": {
     "newSession": "Nova sessão",
     "projects": "Projetos",
     "automations": "Automações",
-    "settings": "Configurações"
+    "settings": "Configurações",
+    "planned": "Planejado"
+  },
+  "sample": {
+    "open": "Testar um exemplo",
+    "title": "Corrigir o limite de reservas",
+    "offline": "Exemplo gravado · Offline",
+    "privacy": "Este rascunho fica na memória. Fechar o exemplo descarta as edições. Nenhum modelo é executado ou arquivo alterado.",
+    "request": "Permitir a reserva do último lugar.",
+    "explanation": "Quando sobra um lugar, a condição atual recusa a reserva. Aceite qualquer quantidade positiva.",
+    "show": "Mostrar alterações",
+    "hide": "Ocultar alterações",
+    "draft": "Rascunho local",
+    "apply": "Usar sugestão",
+    "remove": "Remover sugestão",
+    "reset": "Reiniciar exemplo",
+    "close": "Fechar exemplo",
+    "original": "Código original",
+    "applied": "Sugestão no rascunho",
+    "edited": "Rascunho editado. Reinicie para rever a sugestão."
   },
   "controls": {
     "toggleTheme": "Alternar tema",
+    "themeDark": "Mudar para tema claro",
+    "themeLight": "Mudar para tema escuro",
     "toggleLanguage": "Idioma",
+    "toggleSidebar": "Alternar barra lateral",
     "openProject": "Abrir pasta (chega no M1)"
   }
 }

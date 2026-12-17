@@ -1,0 +1,6 @@
+{
+  "before": "const canBook = seats > 1;",
+  "after": "const canBook = seats > 0;",
+  "messages": 1000,
+  "rowHeight": 64
+}
