@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -eu
+
+repo_root="$(git rev-parse --show-toplevel)"
+if command -v python >/dev/null 2>&1 && python --version >/dev/null 2>&1; then
+  exec python "$repo_root/scripts/check_commit_msg.py" --file "$1"
+fi
+if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then
+  exec python3 "$repo_root/scripts/check_commit_msg.py" --file "$1"
+fi
+echo "error: python interpreter not found for commit-msg hook" >&2
+exit 1

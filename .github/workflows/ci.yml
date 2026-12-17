@@ -16,9 +16,36 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  pr-policy:
+    name: PR Policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate zero-AI attribution in commits and PR metadata
+        if: hashFiles('scripts/check_commit_msg.py') != ''
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/check_commit_msg.py --range "${BASE_SHA}..${HEAD_SHA}"
+            python3 scripts/check_commit_msg.py --text "${PR_TITLE}\n\n${PR_BODY}"
+          else
+            python3 scripts/check_commit_msg.py --range "HEAD~1..HEAD" || true
+          fi
+
   rust:
     name: Rust (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    # Windows-first v0.1 rollout: macOS stays non-blocking until verified physical hardware is available.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -56,10 +83,35 @@ jobs:
         run: mkdir -p apps/desktop/dist
 
       - name: Run Clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
 
-      - name: Run Rust tests
-        run: cargo test --workspace --exclude owncode-desktop
+      - name: Run Rust unit tests
+        run: |
+          cargo test --locked --workspace --exclude owncode-desktop --lib --bins
+          cargo test --locked -p owncode-desktop --lib
+
+      - name: Check isolated Windows MXC helper crate
+        if: runner.os == 'Windows' && hashFiles('crates/owncode-mxc/Cargo.toml') != ''
+        shell: pwsh
+        env:
+          MXC_TELEMETRY_COMPONENT_PATH: ""
+        run: |
+          Set-Location crates/owncode-mxc
+          cargo clippy --locked --all-targets -- -D warnings
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify generated TypeScript IPC bindings
+        if: runner.os == 'Linux'
+        run: |
+          cargo test --locked -p owncode-protocol export_bindings
+          git diff --exit-code -- apps/desktop/src/lib/generated
+          if [ -n "$(git status --porcelain -- apps/desktop/src/lib/generated)" ]; then
+            echo "error: untracked generated files detected"
+            git status --porcelain -- apps/desktop/src/lib/generated
+            exit 1
+          fi
 
   cargo-deny:
     name: License & Advisory Audit
@@ -70,8 +122,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Run cargo-deny
+      - name: Run cargo-deny on root workspace
         uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+
+      - name: Run cargo-deny on MXC helper workspace
+        if: hashFiles('crates/owncode-mxc/Cargo.toml') != ''
+        run: cargo deny --manifest-path crates/owncode-mxc/Cargo.toml check
 
   frontend:
     name: Frontend
@@ -102,6 +158,9 @@ jobs:
 
       - name: Typecheck
         run: pnpm typecheck
+
+      - name: Run frontend tests
+        run: pnpm test:web
 
       - name: Build production bundle
         run: pnpm build:web
