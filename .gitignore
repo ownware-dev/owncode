@@ -40,3 +40,13 @@ desktop.ini
 !.vscode/settings.json
 *.swp
 *.swo
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local coding-agent instructions (never tracked in public history)
+.agents/
+CLAUDE.md
+.claude/
+.cursor/

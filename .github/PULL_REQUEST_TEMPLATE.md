@@ -1,5 +1,5 @@
 ## Summary
-<!-- Briefly explain what this PR changes and why. -->
+<!-- Briefly describe what this PR changes and why. -->
 
 Fixes #
 
@@ -14,13 +14,16 @@ Fixes #
 ## Verification
 - [ ] `cargo fmt --all -- --check`
 - [ ] `cargo clippy --workspace --all-targets -- -D warnings`
-- [ ] `cargo test --workspace`
-- [ ] `pnpm lint && pnpm typecheck && pnpm build:web`
-- [ ] Regenerated IPC types (`just types`) if `owncode-protocol` changed
-- [ ] Tested on target OS (note which: Windows / Linux / macOS)
+- [ ] `cargo test --workspace --exclude owncode-desktop && cargo test -p owncode-desktop --lib`
+- [ ] `cargo deny check`
+- [ ] `pnpm lint && pnpm typecheck && pnpm test:web && pnpm build:web`
+- [ ] Regenerated TypeScript bindings (`just types`) if `owncode-protocol` changed
+- [ ] Updated `CHANGELOG.md` (`[Unreleased]`) if user-visible behavior changed
+- [ ] Verified manually on target OS (specify OS and build, e.g. Windows 11 x64 26300)
 
-## Screenshots / Benchmarks (if applicable)
-<!-- Required for UI changes or performance/RAM claims. -->
+## Measurements / Screenshots (if applicable)
+<!-- Required for UI changes, WCAG checks, or startup/RAM/latency claims. -->
 
-## Transparency
-- [ ] **AI-assisted:** Was part of this PR written with an AI coding agent? If checked, I confirm I personally reviewed, understand, and verified every changed line.
+## Contributor Checklist
+- [ ] All commits include a valid DCO sign-off (`git commit -s` / `Signed-off-by`) under `GOVERNANCE.md`.
+- [ ] I personally reviewed, understand, and locally verified every changed line in this PR.

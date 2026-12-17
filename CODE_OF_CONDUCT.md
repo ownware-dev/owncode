@@ -1,9 +1,3 @@
-+++
-version = "2.1"
-aliases = ["/version/2/1"]
-reportingPlaceholder = "GitHub Private Vulnerability Reporting or contacting the maintainers via https://github.com/ownware-dev/owncode"
-+++
-
 # Contributor Covenant Code of Conduct
 
 ## Our Pledge
@@ -42,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at GitHub Private Vulnerability Reporting or contacting the maintainers via https://github.com/ownware-dev/owncode. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at `conduct@ownware.dev`. All complaints will be reviewed and investigated promptly and fairly. (Security vulnerabilities should be reported privately through [SECURITY.md](SECURITY.md) rather than the conduct alias.)
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

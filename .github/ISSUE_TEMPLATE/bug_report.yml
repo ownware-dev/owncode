@@ -1,13 +1,13 @@
 name: Bug Report
-description: Report a reproducible bug or crash in OwnCode.
+description: Report a reproducible defect or crash in OwnCode.
 title: "bug: "
 labels: ["type/bug", "status/triage"]
 body:
   - type: textarea
     id: description
     attributes:
-      label: What happened?
-      description: A clear, concise description of the bug.
+      label: What happened
+      description: Clear, factual description of the defect.
     validations:
       required: true
   - type: textarea
@@ -15,7 +15,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Open OwnCode on ...
+        1. Launch OwnCode on ...
         2. Run ...
         3. Observe ...
     validations:
@@ -27,26 +27,38 @@ body:
     validations:
       required: true
   - type: dropdown
+    id: channel
+    attributes:
+      label: Release Channel
+      options:
+        - stable
+        - beta / rc
+        - alpha
+        - dev / built from source
+    validations:
+      required: true
+  - type: dropdown
     id: os
     attributes:
       label: Operating System
       options:
-        - Windows 11
-        - Windows 10
-        - Linux (Wayland)
-        - Linux (X11)
-        - macOS
+        - Windows 11 x64
+        - Windows 10 x64
+        - Linux (Wayland — preview)
+        - Linux (X11 — preview)
+        - macOS (preview)
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: OwnCode Version
+      label: OwnCode Version & Build
       placeholder: e.g. 0.1.0 (from `owncode --version`)
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Relevant output / logs (redact any API keys or secrets!)
+      label: Relevant output or redacted logs
+      description: Redact all API keys, tokens, and private file paths before pasting.
       render: text
