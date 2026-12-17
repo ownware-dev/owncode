@@ -3,6 +3,14 @@
 //! This crate intentionally contains no network, filesystem, database, or
 //! subprocess I/O so that all domain contracts remain fast and deterministic to test.
 
+pub mod isolation;
+
+pub use isolation::{
+    CleanupState, DenialCode, ExecutionReceipt, GRANT_SCHEMA_VERSION, HostIsolationCapabilities,
+    IsolationBackend, IsolationDenial, LaunchGrant, LaunchPurpose, MIN_MEMORY_LIMIT_BYTES,
+    MxcHelperOutcome, MxcHelperRequest, MxcHelperResponse, MxcProbeReport, NetworkIsolationPolicy,
+    ResourceLimits, SelectedInput, TerminationStatus, UiIsolationMode,
+};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use uuid::Uuid;

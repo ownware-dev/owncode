@@ -17,6 +17,10 @@ workspace = true
 [dependencies]
 clap = { workspace = true }
 owncode-core = { workspace = true }
+owncode-launcher = { workspace = true }
 owncode-protocol = { workspace = true }
 owncode-providers = { workspace = true }
 owncode-voice = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

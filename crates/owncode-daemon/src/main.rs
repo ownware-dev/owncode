@@ -26,7 +26,7 @@ async fn main() -> Result<()> {
         .init();
 
     let args = Args::parse();
-    let runtime = Runtime::new();
+    let runtime = Runtime::try_new()?;
     let health = runtime.health(env!("CARGO_PKG_VERSION"));
 
     if args.print_health {
